@@ -1,0 +1,167 @@
+:root {
+  /* Sky & Page Surfaces */
+  --color-sky-top: #3B7BF5;
+  --color-sky-mid: #7FA8FF;
+  --color-sky-lilac: #C9B8F5;
+  --color-sky-bottom: #E9DDF8;
+  --color-surface-page: #F4F1FF;
+  --color-surface-card: #FFFFFF;
+  --color-surface-soft: #F6F4FF;
+
+  /* 3D Vinyl Pastel Palette */
+  --color-periwinkle: #8FA6FF;
+  --color-lilac: #C7A6FF;
+  --color-pink: #FF9EC7;
+  --color-mint: #8EE3B5;
+  --color-yellow: #FFE58A;
+  --color-tomato: #FF5A4E;
+  --color-offwhite: #F6F4FF;
+
+  /* Ink & Text */
+  --color-ink-dark: #1B1B3A;
+  --color-ink-muted: #52527A;
+  --color-ink-white: #FFFFFF;
+  --color-ink-white-muted: rgba(255, 255, 255, 0.72);
+  --color-ink-white-dim: rgba(255, 255, 255, 0.6);
+
+  /* Typography */
+  --font-display: 'Bodoni Moda', Georgia, serif;
+  --font-marquee: 'Big Shoulders Display', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Fluid Type Scale */
+  --text-hero-name: clamp(2.35rem, 5.5vw, 4.75rem);
+  --text-hero-greeting: clamp(1.125rem, 1.8vw, 1.65rem);
+  --text-section-title: clamp(2rem, 4.2vw, 3.35rem);
+  --text-card-title: clamp(1.375rem, 2vw, 1.75rem);
+  --text-body: clamp(0.9375rem, 1.1vw, 1.0625rem);
+
+  /* Radii & Shadows */
+  --radius-hero: 28px;
+  --radius-window: 20px;
+  --radius-pill: 9999px;
+  --shadow-soft-window: 0 20px 50px -14px rgba(59, 123, 245, 0.14), 0 4px 16px rgba(27, 27, 58, 0.04);
+  --shadow-pill: 0 8px 24px -6px rgba(59, 123, 245, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Semantic colours used by the sections. Light values here, dark values under html.dark. */
+:root {
+  --ink: #1B1B3A;
+  --ink-muted: #52527A;
+  --ink-soft: #7A7AA0;
+  --ink-faint: #9A9AB8;
+  --accent: #3B7BF5;
+  --on-accent: #142052;
+  --card: #FFFFFF;
+  --edge: #FFFFFF;
+  --surface-soft: #F4F1FF;
+  --line: #EAE4FC;
+  --chip: rgba(255, 255, 255, 0.55);
+
+  --tone-peri-ink: #17286E;
+  --tone-pink-ink: #6E123D;
+  --tone-mint-ink: #0F4D2F;
+  --tone-yellow-ink: #5A4005;
+  --tone-lilac-ink: #3B1B7A;
+  --tone-peri-strong: #2B46A3;
+  --tone-pink-strong: #A3285F;
+  --tone-mint-strong: #1F7A4D;
+  --tone-yellow-strong: #75570B;
+  --tone-lilac-strong: #55309C;
+  --tone-peri-soft: #EEF2FF;
+  --tone-pink-soft: #FFF0F6;
+  --tone-mint-soft: #ECFBF3;
+  --tone-yellow-soft: #FFF6D6;
+  --tone-lilac-soft: #F3ECFF;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --color-sky-top: #1A1F4D;
+  --color-sky-mid: #3A3F86;
+  --color-sky-lilac: #5E4B8E;
+  --color-sky-bottom: #2A2350;
+  --color-surface-page: #15142B;
+  --color-surface-card: #1F1D3A;
+  --color-surface-soft: #232144;
+  --color-ink-dark: #EEEBFF;
+  --color-ink-muted: #B4B0D8;
+  --shadow-soft-window: 0 20px 50px -14px rgba(0, 0, 0, 0.45), 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-pill: 0 8px 24px -6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  --ink: #EEEBFF;
+  --ink-muted: #B4B0D8;
+  --ink-soft: #8F8BB8;
+  --ink-faint: #6F6B96;
+  --accent: #8FB0FF;
+  --on-accent: #EEF2FF;
+  --card: #1F1D3A;
+  --edge: #3A3766;
+  --surface-soft: #262449;
+  --line: #34315A;
+  --chip: rgba(255, 255, 255, 0.08);
+
+  --tone-peri-ink: #CFDAFF;
+  --tone-pink-ink: #FFCDE3;
+  --tone-mint-ink: #BDF3D6;
+  --tone-yellow-ink: #FFE9A8;
+  --tone-lilac-ink: #E0D2FF;
+  --tone-peri-strong: #A9BCFF;
+  --tone-pink-strong: #FFA6CD;
+  --tone-mint-strong: #8EE3B5;
+  --tone-yellow-strong: #FFD970;
+  --tone-lilac-strong: #CDB6FF;
+  --tone-peri-soft: #262B55;
+  --tone-pink-soft: #3A2443;
+  --tone-mint-soft: #1D3836;
+  --tone-yellow-soft: #3A3324;
+  --tone-lilac-soft: #2E2550;
+}
+
+/* Light-blue to lilac glass button (send message, project CTA). */
+.btn-glass {
+  color: #1e2a6b;
+  background: linear-gradient(135deg, rgba(186, 208, 255, 0.85), rgba(216, 198, 255, 0.85));
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 10px 26px -10px rgba(110, 120, 230, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.btn-glass:hover {
+  background: linear-gradient(135deg, rgba(170, 196, 255, 0.95), rgba(204, 182, 255, 0.95));
+}
+html.dark .btn-glass {
+  color: #f1efff;
+  background: linear-gradient(135deg, rgba(120, 150, 255, 0.32), rgba(170, 130, 255, 0.32));
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 10px 26px -10px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+html.dark .btn-glass:hover {
+  background: linear-gradient(135deg, rgba(120, 150, 255, 0.45), rgba(170, 130, 255, 0.45));
+}
+
+/* music toggle equalizer */
+@keyframes music-eq {
+  0%,
+  100% {
+    height: 30%;
+  }
+  50% {
+    height: 100%;
+  }
+}
+.music-eq-bar {
+  height: 30%;
+  animation: music-eq 0.9s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-eq-bar {
+    animation: none;
+    height: 70%;
+  }
+}
