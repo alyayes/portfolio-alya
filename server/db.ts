@@ -29,11 +29,18 @@ export const SECTION_KEYS = ['person', 'hero', 'about', 'stickyFacts', 'resume',
 export type SectionKey = (typeof SECTION_KEYS)[number];
 
 export async function initDatabase() {
+  // Locally we create the database if needed. On hosting the database already exists and the
+  // user often may not create databases, so a failure here is fine as long as it exists.
   const bootstrap = await mysql.createConnection(baseConfig);
-  await bootstrap.query(
-    `CREATE DATABASE IF NOT EXISTS \`${DB_NAME}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`,
-  );
-  await bootstrap.end();
+  try {
+    await bootstrap.query(
+      `CREATE DATABASE IF NOT EXISTS \`${DB_NAME}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`,
+    );
+  } catch (err: any) {
+    console.warn(`[cms] Skipping CREATE DATABASE (${err?.code ?? err}); using existing "${DB_NAME}".`);
+  } finally {
+    await bootstrap.end();
+  }
 
   pool = mysql.createPool({ ...baseConfig, database: DB_NAME, connectionLimit: 5, charset: 'utf8mb4' });
 

@@ -34,7 +34,8 @@ import {
  */
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const PORT = Number(process.env.API_PORT || 4000);
+// hosts usually hand the port in via PORT; API_PORT is the local dev setting
+const PORT = Number(process.env.PORT || process.env.API_PORT || 4000);
 const IS_PROD = process.argv.includes('--prod');
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const TOKEN_SECRET = process.env.ADMIN_SECRET || crypto.randomBytes(32).toString('hex');
