@@ -28,7 +28,14 @@ export let pool: mysql.Pool;
 export const SECTION_KEYS = ['person', 'hero', 'about', 'stickyFacts', 'resume', 'contact', 'achievements'] as const;
 export type SectionKey = (typeof SECTION_KEYS)[number];
 
+/** Connect, create the tables, and fill any empty ones with the default content. */
 export async function initDatabase() {
+  await createSchema();
+  await seedDatabase();
+}
+
+/** Connect and create the database tables if they do not exist yet. */
+export async function createSchema() {
   // Locally we create the database if needed. On hosting the database already exists and the
   // user often may not create databases, so a failure here is fine as long as it exists.
   const bootstrap = await mysql.createConnection(baseConfig);
@@ -117,8 +124,6 @@ export async function initDatabase() {
       is_read TINYINT(1) NOT NULL DEFAULT 0,
       created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
     ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
-
-  await seedIfEmpty();
 }
 
 /** Default value of each JSON section, taken from src/data/portfolio.ts. */
@@ -141,22 +146,60 @@ export function defaultSection(key: SectionKey): unknown {
   }
 }
 
-async function seedIfEmpty() {
-  for (const key of SECTION_KEYS) {
-    await pool.query('INSERT IGNORE INTO sections (section_key, data) VALUES (?, ?)', [
-      key,
-      JSON.stringify(defaultSection(key)),
-    ]);
-  }
+export interface SeedResult {
+  sections: number;
+  projects: number;
+  experiences: number;
+}
 
-  const [[{ n: projectCount }]] = (await pool.query('SELECT COUNT(*) AS n FROM projects')) as any;
-  if (projectCount === 0) {
-    for (const [i, p] of defaults.projects.entries()) await saveProject(p.id, p, i);
-  }
+/**
+ * Seeder: fills the database with the content of src/data/portfolio.ts.
+ *
+ * - default: only fills what is missing (sections without a row, empty projects/experiences tables),
+ *   so content edited in the CMS is never overwritten. Runs on every server start.
+ * - fresh: replaces all sections, projects and experiences with the defaults. Contact form
+ *   messages are kept.
+ *
+ * Returns how many rows were written per table.
+ */
+export async function seedDatabase({ fresh = false }: { fresh?: boolean } = {}): Promise<SeedResult> {
+  const result: SeedResult = { sections: 0, projects: 0, experiences: 0 };
+  const conn = await pool.getConnection();
+  try {
+    await conn.beginTransaction();
 
-  const [[{ n: expCount }]] = (await pool.query('SELECT COUNT(*) AS n FROM experiences')) as any;
-  if (expCount === 0) {
-    for (const [i, e] of defaults.experience.entries()) await saveExperience(e.id, e, i);
+    for (const key of SECTION_KEYS) {
+      const sql = fresh
+        ? 'INSERT INTO sections (section_key, data) VALUES (?, ?) ON DUPLICATE KEY UPDATE data = VALUES(data)'
+        : 'INSERT IGNORE INTO sections (section_key, data) VALUES (?, ?)';
+      const [res] = (await conn.query(sql, [key, JSON.stringify(defaultSection(key))])) as any;
+      if (res.affectedRows > 0) result.sections++;
+    }
+
+    if (fresh) {
+      await conn.query('DELETE FROM projects');
+      await conn.query('DELETE FROM experiences');
+    }
+
+    const [[{ n: projectCount }]] = (await conn.query('SELECT COUNT(*) AS n FROM projects')) as any;
+    if (Number(projectCount) === 0) {
+      for (const [i, p] of defaults.projects.entries()) await saveProject(p.id, p, i, conn);
+      result.projects = defaults.projects.length;
+    }
+
+    const [[{ n: expCount }]] = (await conn.query('SELECT COUNT(*) AS n FROM experiences')) as any;
+    if (Number(expCount) === 0) {
+      for (const [i, e] of defaults.experience.entries()) await saveExperience(e.id, e, i, conn);
+      result.experiences = defaults.experience.length;
+    }
+
+    await conn.commit();
+    return result;
+  } catch (err) {
+    await conn.rollback();
+    throw err;
+  } finally {
+    conn.release();
   }
 }
 
@@ -201,7 +244,9 @@ export async function listProjects() {
   return rows.map(rowToProject);
 }
 
-export async function saveProject(id: string, p: any, sortOrder?: number) {
+type Queryable = Pick<mysql.Pool, 'query'>;
+
+export async function saveProject(id: string, p: any, sortOrder?: number, db: Queryable = pool) {
   const values = [
     String(p.title ?? '').trim() || 'Untitled project',
     String(p.year ?? ''),
@@ -219,7 +264,7 @@ export async function saveProject(id: string, p: any, sortOrder?: number) {
     String(p.repoUrl ?? ''),
     JSON.stringify(Array.isArray(p.gallery) ? p.gallery : []),
   ];
-  await pool.query(
+  await db.query(
     `INSERT INTO projects
        (id, sort_order, title, year, category, summary, cover_image, cover_alt, tags, role, duration,
         challenge, solution, highlights, live_url, repo_url, gallery)
@@ -256,12 +301,12 @@ export async function listExperiences() {
   return rows.map(rowToExperience);
 }
 
-export async function saveExperience(id: string, e: any, sortOrder?: number) {
+export async function saveExperience(id: string, e: any, sortOrder?: number, db: Queryable = pool) {
   const images: string[] = (Array.isArray(e.images) ? e.images : e.image ? [e.image] : [])
     .map((u: unknown) => String(u ?? '').trim())
     .filter(Boolean);
   const tone = ['periwinkle', 'pink', 'mint'].includes(e.nodeTone) ? e.nodeTone : 'periwinkle';
-  await pool.query(
+  await db.query(
     `INSERT INTO experiences (id, sort_order, role, company, period, location, description, node_tone, skills, image, image_alt, images)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON DUPLICATE KEY UPDATE

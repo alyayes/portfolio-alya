@@ -14,6 +14,16 @@ Express + MySQL CMS for editing content at `/admin`.
 
 Tables are created and filled with the content of `src/data/portfolio.ts` on first start.
 
+## Database seeder
+
+| Command | What it does |
+| --- | --- |
+| `npm run seed` | Creates the tables and fills only what is empty. Content edited in the CMS is kept. |
+| `npm run seed -- --fresh` | Resets all content (sections, projects, experiences) to `src/data/portfolio.ts`. Contact form messages are kept. |
+
+The seeder uses the same `DB_*` settings as the server, so on hosting it can be run from the
+site's terminal after the environment variables are set.
+
 ## Deploy (front end and API as two sites)
 
 **Front end (static)**
