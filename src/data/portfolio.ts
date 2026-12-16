@@ -116,7 +116,7 @@ export const portfolioData = {
     location: 'Bandung, Indonesia',
     email: 'fajrialyaya78@gmail.com',
     availability: 'Open to thoughtful collaborations & full-time roles',
-    portraitImage: '/src/assets/images/alya_portrait_polaroid_1796611341587.jpg',
+    portraitImage: '/images/alya-portrait.jpg',
     portraitAlt: 'Portrait of Alya Permata smiling in a sunlit creative studio',
     polaroidNote: 'chai latte + pixel grids ♡',
   },

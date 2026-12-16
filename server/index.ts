@@ -44,6 +44,9 @@ const UPLOAD_DIR = path.join(ROOT, 'uploads');
 
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
+if (!process.env.ADMIN_SECRET) {
+  console.warn('[cms] ADMIN_SECRET is not set: admin logins will be signed out whenever the server restarts.');
+}
 if (!ADMIN_PASSWORD) {
   console.warn('[cms] ADMIN_PASSWORD is not set in .env — admin login is disabled until you set it.');
 }
@@ -90,6 +93,14 @@ function safeEqual(a: string, b: string) {
 
 /* ---------------- Helpers ---------------- */
 
+// Behind the host's proxy every request comes from the proxy's address, which would make the
+// login and message limits shared by all visitors. Cloudflare passes the real visitor address
+// in CF-Connecting-IP (and overwrites any value a visitor sends), so prefer that.
+function clientIp(req: Request) {
+  const cf = req.headers['cf-connecting-ip'];
+  return (Array.isArray(cf) ? cf[0] : cf) || req.ip || 'unknown';
+}
+
 const asyncRoute =
   (fn: (req: Request, res: Response) => Promise<unknown>) => (req: Request, res: Response, next: NextFunction) =>
     fn(req, res).catch(next);
@@ -128,7 +139,7 @@ app.get(
 // Login: simple per-IP throttle against password guessing
 const loginAttempts = new Map<string, { count: number; until: number }>();
 app.post('/api/auth/login', (req, res) => {
-  const ip = req.ip ?? 'unknown';
+  const ip = clientIp(req);
   const entry = loginAttempts.get(ip);
   if (entry && entry.until > Date.now() && entry.count >= 5) {
     return res.status(429).json({ error: 'Terlalu banyak percobaan. Coba lagi beberapa menit lagi.' });
@@ -258,7 +269,7 @@ app.post(
     if (message.length < 2 || message.length > 5000) return res.status(400).json({ error: 'invalid-message' });
 
     // at most 5 messages per IP every 10 minutes
-    const ip = req.ip ?? 'unknown';
+    const ip = clientIp(req);
     const now = Date.now();
     const recent = (messageAttempts.get(ip) ?? []).filter((t) => now - t < 10 * 60 * 1000);
     if (recent.length >= 5) return res.status(429).json({ error: 'too-many' });
