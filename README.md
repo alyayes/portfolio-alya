@@ -38,7 +38,8 @@ site's terminal after the environment variables are set.
 - start: `npm run start:api`
 - mounted at `example.com/api` (works with or without the `/api` prefix being stripped)
 - env:
-  - `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`
+  - `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` (or `DATABASE_URL`;
+    a panel that auto-injects either format works without extra setup)
   - `ADMIN_PASSWORD`, `ADMIN_SECRET`
   - `PORT` is read automatically when the host provides it
 

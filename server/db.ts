@@ -13,14 +13,33 @@ import { portfolioData as defaults } from '../src/data/portfolio';
  * with the current content of src/data/portfolio.ts when empty.
  */
 
-export const DB_NAME = process.env.DB_NAME || 'porto_alya';
+/**
+ * Connection settings. Accepts the names hosting panels inject automatically:
+ *  - DATABASE_URL=mysql://user:pass@host:3306/name (Prisma style)
+ *  - DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD (Laravel style)
+ *  - DB_NAME / DB_USER (this project's original names)
+ * Individual DB_* values win over DATABASE_URL.
+ */
+function readDbConfig() {
+  const env = process.env;
+  let url: URL | undefined;
+  try {
+    if (env.DATABASE_URL) url = new URL(env.DATABASE_URL);
+  } catch {
+    console.warn('[cms] DATABASE_URL is not a valid URL, ignoring it.');
+  }
+  const fromUrl = (v: string | undefined) => (v ? decodeURIComponent(v) : undefined);
+  return {
+    host: env.DB_HOST || url?.hostname || '127.0.0.1',
+    port: Number(env.DB_PORT || url?.port || 3306),
+    user: env.DB_USER || env.DB_USERNAME || fromUrl(url?.username) || 'root',
+    password: env.DB_PASSWORD ?? fromUrl(url?.password) ?? '',
+    database: env.DB_NAME || env.DB_DATABASE || fromUrl(url?.pathname.replace(/^\//, '')) || 'porto_alya',
+  };
+}
 
-const baseConfig = {
-  host: process.env.DB_HOST || '127.0.0.1',
-  port: Number(process.env.DB_PORT || 3306),
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-};
+const { database: dbName, ...baseConfig } = readDbConfig();
+export const DB_NAME = dbName;
 
 export let pool: mysql.Pool;
 
