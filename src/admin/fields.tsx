@@ -392,7 +392,7 @@ export function ImageField({
           )}
         </div>
         <div className="flex-1 space-y-2">
-          <input className={inputCls} value={value ?? ''} onChange={(e) => onChange(e.target.value)} placeholder="/uploads/..." />
+          <input className={inputCls} value={value ?? ''} onChange={(e) => onChange(e.target.value)} placeholder="/api/uploads/..." />
           <input
             ref={inputRef}
             type="file"

@@ -107,8 +107,15 @@ function slugId(text: string, prefix: string) {
 /* ---------------- App ---------------- */
 
 const app = express();
+// When the host mounts this server at /api and strips that prefix, put it back so the routes still match.
+app.use((req, _res, next) => {
+  if (!IS_PROD && !req.url.startsWith('/api/') && !req.url.startsWith('/uploads/')) req.url = `/api${req.url}`;
+  next();
+});
 app.use(express.json({ limit: '1mb' }));
 app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '7d' }));
+// uploads are also served under /api so they work when only /api reaches this server
+app.use('/api/uploads', express.static(UPLOAD_DIR, { maxAge: '7d' }));
 
 app.get(
   '/api/content',
@@ -306,7 +313,7 @@ const upload = multer({
 });
 app.post('/api/upload', requireAuth, upload.single('file'), (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'File harus berupa gambar (JPG, PNG, WEBP, GIF, AVIF) maks 10 MB.' });
-  res.status(201).json({ url: `/uploads/${req.file.filename}` });
+  res.status(201).json({ url: `/api/uploads/${req.file.filename}` });
 });
 
 /* Production: serve the built site from the same server */
