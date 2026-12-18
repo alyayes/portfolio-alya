@@ -14,7 +14,6 @@ import { PageCurtain } from './components/ui/PageCurtain';
 import { CustomCursor } from './components/ui/CustomCursor';
 import { FloatingNav } from './components/ui/FloatingNav';
 import { MusicToggle } from './components/ui/MusicToggle';
-import { PreferenceToggles } from './components/ui/PreferenceToggles';
 import { getStoredSoundPreference, isAudioUnlocked, registerAudioUnlock, setAmbientMusicEnabled } from './utils/sound';
 
 const SPOT_RADIUS = 280;
@@ -240,11 +239,6 @@ export default function App() {
         {curtain && <PageCurtain sectionId={curtain.id} runKey={curtain.key} onDone={() => setCurtain(null)} />}
 
         <MusicToggle soundEnabled={soundEnabled} audioUnlocked={audioUnlocked} onToggle={handleToggleSound} />
-
-        {/* phones: language + theme switches float opposite the music button */}
-        <div className="glitter-glass-nav !fixed bottom-4 right-4 z-40 rounded-full p-1 sm:hidden">
-          <PreferenceToggles soundEnabled={soundEnabled} />
-        </div>
       </div>
     </MotionConfig>
   );

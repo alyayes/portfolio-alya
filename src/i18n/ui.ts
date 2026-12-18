@@ -10,8 +10,10 @@ const en = {
     contact: 'Contact',
     home: 'Back to the first page',
     primary: 'Primary portfolio navigation',
+    homeLabel: 'Home',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
   },
-  navShort: { about: 'About', education: 'Study', experience: 'Journey', achievements: 'Awards', work: 'Work', contact: 'Contact' } as Record<string, string>,
   prefs: {
     language: 'Language',
     switchTo: 'Ganti ke Bahasa Indonesia',
@@ -122,8 +124,10 @@ const id: UIStrings = {
     contact: 'Kontak',
     home: 'Kembali ke halaman pertama',
     primary: 'Navigasi utama portfolio',
+    homeLabel: 'Beranda',
+    openMenu: 'Buka menu',
+    closeMenu: 'Tutup menu',
   },
-  navShort: { about: 'Tentang', education: 'Studi', experience: 'Kegiatan', achievements: 'Prestasi', work: 'Proyek', contact: 'Kontak' } as Record<string, string>,
   prefs: {
     language: 'Bahasa',
     switchTo: 'Switch to English',
