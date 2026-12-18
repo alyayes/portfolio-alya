@@ -54,8 +54,7 @@ function ProfileCard() {
           style={{
             inset: 'calc(var(--rc-pad) * -1)',
             opacity: dark ? 0.18 : 0.55,
-            background:
-              'linear-gradient(140deg, #CFE0FF 0%, #E6D9FF 38%, #FFD9EC 70%, #FFF1C9 100%)',
+            background: 'linear-gradient(140deg, #CFE0FF 0%, #E6D9FF 38%, #FFD9EC 70%, #FFF1C9 100%)',
           }}
         />
         <div className="relative flex h-full flex-col">
@@ -71,13 +70,14 @@ function ProfileCard() {
                 className="h-full w-full object-cover"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center text-sm text-[var(--ink-muted)]">{person.fullName}</div>
+              <div className="flex h-full w-full items-center justify-center text-sm text-[var(--ink-muted)]">
+                {person.fullName}
+              </div>
             )}
           </div>
 
           <h3 className="font-display text-[26px] font-medium leading-tight text-[var(--ink)]">{person.fullName}</h3>
           <p className="mt-0.5 text-[13.5px] leading-snug text-[var(--ink-muted)]">{person.role}</p>
-
         </div>
       </ReflectiveCard>
 
@@ -102,10 +102,16 @@ export function AboutSection() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section id="about" aria-labelledby="about-heading" className="page-transition-gradient px-5 pb-24 pt-28 sm:px-8">
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      className="section-tint section-tint--about px-5 pb-24 pt-28 sm:px-8"
+    >
       <div className="mx-auto max-w-[1120px]">
         <SectionReveal className="mb-12 text-center lg:mb-16">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">{t.about.eyebrow}</p>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
+            {t.about.eyebrow}
+          </p>
           <h2
             id="about-heading"
             className="font-display font-medium leading-[1.08] text-[var(--ink)]"
@@ -116,49 +122,50 @@ export function AboutSection() {
         </SectionReveal>
 
         <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-        {/* Photo */}
-        <SectionReveal className="pt-3 lg:sticky lg:top-32">
-          <ProfileCard />
-        </SectionReveal>
+          {/* Photo */}
+          <SectionReveal className="pt-3 lg:sticky lg:top-32">
+            <ProfileCard />
+          </SectionReveal>
 
-        {/* Bio */}
-        <SectionReveal delay={0.08} className="space-y-6">
-          <p className="text-justify text-lg font-medium leading-relaxed text-[var(--ink)] sm:text-[1.35rem]">{about.lead}</p>
+          {/* Bio */}
+          <SectionReveal delay={0.08} className="space-y-6">
+            <p className="text-justify text-lg font-medium leading-relaxed text-[var(--ink)] sm:text-[1.35rem]">
+              {about.lead}
+            </p>
 
-          <div className="space-y-4 leading-relaxed text-[var(--ink-muted)]" style={{ fontSize: 'var(--text-body)' }}>
-            {about.paragraphs.map((p, i) => (
-              <p key={i} className="text-justify">
-                {p}
-              </p>
-            ))}
-          </div>
-
-          {about.tools.length > 0 && (
-            <div className="pt-2">
-              <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-                {t.about.tools}
-              </h3>
-              <ul className="flex flex-wrap gap-3">
-                {about.tools.map((tool, i) => (
-                  <motion.li
-                    key={`${tool.name}-${i}`}
-                    initial={reduceMotion ? false : { opacity: 0, y: 10, scale: 0.9 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ delay: i * 0.04, type: 'spring', stiffness: 320, damping: 20 }}
-                    whileHover={reduceMotion ? undefined : { y: -4, rotate: i % 2 ? 3 : -3 }}
-                    className={`pastel-3d-badge inline-flex cursor-default items-center rounded-full border border-[var(--edge)]/75 px-5 py-2.5 text-sm font-medium sm:text-base ${
-                      BADGE_BG[tool.tone] ?? BADGE_BG.periwinkle
-                    }`}
-                  >
-                    {tool.name}
-                  </motion.li>
-                ))}
-              </ul>
+            <div className="space-y-4 leading-relaxed text-[var(--ink-muted)]" style={{ fontSize: 'var(--text-body)' }}>
+              {about.paragraphs.map((p, i) => (
+                <p key={i} className="text-justify">
+                  {p}
+                </p>
+              ))}
             </div>
-          )}
 
-        </SectionReveal>
+            {about.tools.length > 0 && (
+              <div className="pt-2">
+                <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+                  {t.about.tools}
+                </h3>
+                <ul className="flex flex-wrap gap-3">
+                  {about.tools.map((tool, i) => (
+                    <motion.li
+                      key={`${tool.name}-${i}`}
+                      initial={reduceMotion ? false : { opacity: 0, y: 10, scale: 0.9 }}
+                      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ delay: i * 0.04, type: 'spring', stiffness: 320, damping: 20 }}
+                      whileHover={reduceMotion ? undefined : { y: -4, rotate: i % 2 ? 3 : -3 }}
+                      className={`pastel-3d-badge inline-flex cursor-default items-center rounded-full border border-[var(--edge)]/75 px-5 py-2.5 text-sm font-medium sm:text-base ${
+                        BADGE_BG[tool.tone] ?? BADGE_BG.periwinkle
+                      }`}
+                    >
+                      {tool.name}
+                    </motion.li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </SectionReveal>
         </div>
       </div>
     </section>

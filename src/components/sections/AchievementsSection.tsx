@@ -56,7 +56,7 @@ export function AchievementsSection() {
     <section
       id="achievements"
       aria-labelledby="achievements-heading"
-      className="flex min-h-[100svh] items-center px-5 pb-16 pt-28 sm:px-8"
+      className="section-tint section-tint--achievements flex min-h-[100svh] items-center px-5 pb-16 pt-28 sm:px-8"
     >
       <div className="mx-auto w-full max-w-[1080px]">
         <SectionReveal className="mb-8 text-center lg:mb-10">

@@ -57,6 +57,274 @@
   );
 }
 
+/* Per-section colour sheets.
+   Every section is its own clearly different colour block with rounded top corners that
+   overlap the section above it, like stacked sheets of paper. Each one also has its own
+   faint pattern and a side glow, and a spotlight follows the pointer (the spotlight effect
+   in App.tsx), fading out near the edges. */
+:root {
+  --tint-about: #DCE4FF;
+  --tint-education: #FFDCEB;
+  --tint-work: #FFEACB;
+  --tint-experience: #D2F4E4;
+  --tint-achievements: #E5D8FF;
+  --tint-contact: #D3EAFF;
+  --sheet-shadow: 0 -18px 40px -24px rgba(59, 70, 140, 0.35);
+  --pattern-alpha: 22%;
+  --spot-alpha: 0.45;
+}
+
+html.dark {
+  --tint-about: #1B2152;
+  --tint-education: #3A1B46;
+  --tint-work: #3B2420;
+  --tint-experience: #0F3437;
+  --tint-achievements: #29205C;
+  --tint-contact: #10294D;
+  --sheet-shadow: 0 -18px 40px -20px rgba(0, 0, 0, 0.6);
+  --pattern-alpha: 14%;
+  --spot-alpha: 0.22;
+}
+
+.section-tint {
+  --tint: var(--color-surface-page);
+  --glow: #C7A6FF;
+  --glow-pos: 92% 40%;
+  --pattern: none;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-fade: 0;
+  --pat: color-mix(in srgb, var(--glow) var(--pattern-alpha), transparent);
+  position: relative;
+  isolation: isolate;
+  margin-top: -48px;
+  border-radius: 0;
+  box-shadow: var(--sheet-shadow);
+  background:
+    radial-gradient(280px circle at var(--spot-x) var(--spot-y),
+      color-mix(in srgb, var(--glow) calc(var(--spot-alpha) * var(--spot-fade) * 100%), transparent), transparent 100%),
+    radial-gradient(45% 35% at var(--glow-pos),
+      color-mix(in srgb, var(--glow) 40%, transparent), transparent 70%),
+    var(--pattern),
+    linear-gradient(180deg, var(--tint) 0%, color-mix(in srgb, var(--tint) 82%, white) 100%);
+}
+
+html.dark .section-tint {
+  background:
+    radial-gradient(280px circle at var(--spot-x) var(--spot-y),
+      color-mix(in srgb, var(--glow) calc(var(--spot-alpha) * var(--spot-fade) * 100%), transparent), transparent 100%),
+    radial-gradient(45% 35% at var(--glow-pos),
+      color-mix(in srgb, var(--glow) 22%, transparent), transparent 70%),
+    var(--pattern),
+    linear-gradient(180deg, var(--tint) 0%, color-mix(in srgb, var(--tint) 80%, black) 100%);
+}
+
+@media (max-width: 639px) {
+  .section-tint {
+    margin-top: -32px;
+    border-radius: 0;
+  }
+}
+
+/* About: periwinkle with a dot grid. It sits just under the hero, so it does not overlap it. */
+.section-tint.section-tint--about {
+  margin-top: 0;
+}
+.section-tint--about {
+  --tint: var(--tint-about);
+  --glow: #6F8CFF;
+  --glow-pos: 8% 35%;
+  --pattern: radial-gradient(circle, var(--pat) 1.6px, transparent 2px) 0 0 / 26px 26px;
+}
+/* Education: blush pink with a notebook grid */
+.section-tint--education {
+  --tint: var(--tint-education);
+  --glow: #F072AE;
+  --pattern:
+    linear-gradient(var(--pat) 1px, transparent 1px) 0 0 / 34px 34px,
+    linear-gradient(90deg, var(--pat) 1px, transparent 1px) 0 0 / 34px 34px;
+}
+/* Work: warm peach with diagonal stripes */
+.section-tint--work {
+  --tint: var(--tint-work);
+  --glow: #FFAA55;
+  --glow-pos: 8% 30%;
+  --pattern: repeating-linear-gradient(135deg, var(--pat) 0 2px, transparent 2px 22px);
+}
+/* Experience: mint with large soft dots */
+.section-tint--experience {
+  --tint: var(--tint-experience);
+  --glow: #3FCB95;
+  --pattern: radial-gradient(circle, var(--pat) 3px, transparent 3.5px) 0 0 / 44px 44px;
+}
+/* Achievements: lilac with a diamond dot lattice */
+.section-tint--achievements {
+  --tint: var(--tint-achievements);
+  --glow: #9B7BFF;
+  --glow-pos: 8% 40%;
+  --pattern:
+    radial-gradient(circle, var(--pat) 2px, transparent 2.5px) 0 0 / 40px 40px,
+    radial-gradient(circle, var(--pat) 2px, transparent 2.5px) 20px 20px / 40px 40px;
+}
+/* Contact: sky blue with gentle waves */
+.section-tint--contact {
+  --tint: var(--tint-contact);
+  --glow: #4FA8FF;
+  --pattern: repeating-radial-gradient(circle at 50% 120%, transparent 0 28px, var(--pat) 28px 30px);
+}
+
+/* Y2K sheet edge: a thin holographic hairline that traces the rounded top of each sheet,
+   plus one small chrome four-point sparkle near the top corner. Purely decorative. */
+.section-tint {
+  --holo: linear-gradient(90deg,
+    color-mix(in srgb, var(--glow) 55%, white) 0%,
+    color-mix(in srgb, var(--glow) 70%, white) 12%,
+    #8c9dff 30%, #e39bff 50%, #6fdccf 70%,
+    color-mix(in srgb, var(--glow) 70%, white) 88%,
+    color-mix(in srgb, var(--glow) 55%, white) 100%);
+  --star-x: 40px;
+}
+.section-tint--work,
+.section-tint--achievements { --star-x: calc(100% - 86px); }
+
+.section-tint:not(.section-tint--about)::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 48px;
+  z-index: 1;
+  pointer-events: none;
+  border: 2.5px solid transparent;
+  border-bottom: 0;
+  border-radius: inherit;
+  background: var(--holo) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.9;
+}
+
+.section-tint:not(.section-tint--about)::before {
+  content: '';
+  position: absolute;
+  top: 26px;
+  left: var(--star-x);
+  width: 46px;
+  height: 34px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(135deg, #ffffff 0%, #9fb0ff 35%, #e7a6ff 62%, #7fded3 100%);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 34'%3E%3Cpath d='M14 2 C15 11 17 13 26 14 C17 15 15 17 14 26 C13 17 11 15 2 14 C11 13 13 11 14 2Z'/%3E%3Cpath d='M36 18 C36.6 23 37.6 24 42 24.5 C37.6 25 36.6 26 36 31 C35.4 26 34.4 25 30 24.5 C34.4 24 35.4 23 36 18Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 34'%3E%3Cpath d='M14 2 C15 11 17 13 26 14 C17 15 15 17 14 26 C13 17 11 15 2 14 C11 13 13 11 14 2Z'/%3E%3Cpath d='M36 18 C36.6 23 37.6 24 42 24.5 C37.6 25 36.6 26 36 31 C35.4 26 34.4 25 30 24.5 C34.4 24 35.4 23 36 18Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+html.dark .section-tint:not(.section-tint--about)::after {
+  opacity: 0.6;
+}
+
+@media (max-width: 639px) {
+  .section-tint:not(.section-tint--about)::after {
+    height: 32px;
+  }
+  .section-tint:not(.section-tint--about)::before {
+    top: 16px;
+    width: 34px;
+    height: 25px;
+  }
+  .section-tint { --star-x: 26px; }
+  .section-tint--work,
+  .section-tint--achievements { --star-x: calc(100% - 60px); }
+}
+
+/* Sheets rise into place as they scroll into view (browsers with scroll-driven animations;
+   others simply show them without the effect). */
+@keyframes sheet-rise {
+  from {
+    transform: translateY(70px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section-tint:not(.section-tint--about) {
+      animation: sheet-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+/* Menu navigation: a sheet in the target section's colour wipes up over the page,
+   the page jumps underneath it, then the sheet carries on upward. */
+@keyframes curtain-wipe {
+  0% {
+    transform: translateY(100%);
+    border-radius: 50% 50% 0 0 / 120px 120px 0 0;
+  }
+  45%,
+  55% {
+    transform: translateY(0);
+    border-radius: 0;
+  }
+  100% {
+    transform: translateY(-100%);
+    border-radius: 0 0 50% 50% / 0 0 120px 120px;
+  }
+}
+
+@keyframes curtain-label {
+  0%,
+  25% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  45%,
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+  85%,
+  100% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+
+.page-curtain {
+  --curtain: var(--color-sky-mid);
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: var(--curtain);
+  box-shadow: 0 -30px 60px -20px rgba(40, 40, 90, 0.35);
+  animation: curtain-wipe 900ms cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+
+.page-curtain__label {
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  color: var(--ink);
+  animation: curtain-label 900ms ease forwards;
+}
+
+.page-curtain--home {
+  --curtain: var(--color-sky-mid);
+}
+.page-curtain--home .page-curtain__label {
+  color: #fff;
+}
+.page-curtain--about { --curtain: var(--tint-about); }
+.page-curtain--education { --curtain: var(--tint-education); }
+.page-curtain--work { --curtain: var(--tint-work); }
+.page-curtain--experience { --curtain: var(--tint-experience); }
+.page-curtain--achievements { --curtain: var(--tint-achievements); }
+.page-curtain--contact { --curtain: var(--tint-contact); }
+
 .text-sky-shadow {
   text-shadow: 0 2px 14px rgba(27, 45, 110, 0.24);
 }

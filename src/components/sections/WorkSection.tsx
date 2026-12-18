@@ -137,7 +137,10 @@ function ProjectCard({
   };
 
   return (
-    <SectionReveal delay={(index % 3) * 0.07} className="w-full [perspective:1000px] sm:w-[calc(50%-12px)] lg:w-[calc((100%-48px)/3)]">
+    <SectionReveal
+      delay={(index % 3) * 0.07}
+      className="w-full [perspective:1000px] sm:w-[calc(50%-12px)] lg:w-[calc((100%-48px)/3)]"
+    >
       <motion.div
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
         onMouseMove={onMove}
@@ -234,11 +237,13 @@ export function WorkSection({ soundEnabled }: WorkSectionProps) {
   const close = useCallback(() => setOpenId(null), []);
 
   return (
-    <section id="work" aria-labelledby="work-heading" className="px-5 py-20 sm:px-8">
+    <section id="work" aria-labelledby="work-heading" className="section-tint section-tint--work px-5 py-20 sm:px-8">
       <div className="mx-auto max-w-[1120px]">
         <SectionReveal className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">{t.work.eyebrow}</p>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
+              {t.work.eyebrow}
+            </p>
             <h2
               id="work-heading"
               className="text-balance font-display font-medium leading-[1.08] text-[var(--ink)]"
@@ -258,9 +263,7 @@ export function WorkSection({ soundEnabled }: WorkSectionProps) {
               />
             </h2>
           </div>
-          <p className="max-w-[38ch] text-sm text-[var(--ink-muted)] sm:text-base">
-            {t.work.subtitle}
-          </p>
+          <p className="max-w-[38ch] text-sm text-[var(--ink-muted)] sm:text-base">{t.work.subtitle}</p>
         </SectionReveal>
 
         {/* flex-wrap so an unfinished last row stays centred */}

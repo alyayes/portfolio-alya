@@ -177,7 +177,9 @@ function ExperienceDetail({ exp }: { exp: ExperienceItem }) {
   return (
     <div>
       <div
-        className={photos.length ? 'mb-5 grid items-start gap-4 sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] sm:gap-5' : ''}
+        className={
+          photos.length ? 'mb-5 grid items-start gap-4 sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] sm:gap-5' : ''
+        }
       >
         {photos.length > 0 && <PhotoSlider photos={photos} alt={exp.imageAlt || `${exp.role} — ${exp.company}`} />}
         <p
@@ -272,7 +274,11 @@ export function ExperienceSection({ soundEnabled = false }: { soundEnabled?: boo
   const slide = reduceMotion ? 0 : 24;
 
   return (
-    <section id="experience" aria-labelledby="experience-heading" className="px-5 py-20 sm:px-8">
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="section-tint section-tint--experience px-5 py-20 sm:px-8"
+    >
       <div className="mx-auto max-w-[1080px]">
         <SectionReveal className="mb-12 text-center">
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">

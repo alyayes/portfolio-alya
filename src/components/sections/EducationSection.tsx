@@ -54,11 +54,13 @@ export function EducationSection() {
     <section
       id="education"
       aria-labelledby="education-heading"
-      className="flex min-h-[100svh] items-center px-5 pb-20 pt-28 sm:px-8"
+      className="section-tint section-tint--education flex min-h-[100svh] items-center px-5 pb-20 pt-28 sm:px-8"
     >
       <div className="mx-auto w-full max-w-[1080px]">
         <SectionReveal className="mb-10 text-center lg:mb-14">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">{t.education.eyebrow}</p>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
+            {t.education.eyebrow}
+          </p>
           <h2
             id="education-heading"
             className="font-display font-medium leading-[1.08] text-[var(--ink)]"
@@ -124,7 +126,10 @@ export function EducationSection() {
                                 style={{ background: tone.ink }}
                               />
                             )}
-                            <span className="relative inline-flex h-1.5 w-1.5 rounded-full" style={{ background: tone.ink }} />
+                            <span
+                              className="relative inline-flex h-1.5 w-1.5 rounded-full"
+                              style={{ background: tone.ink }}
+                            />
                           </span>
                           {t.education.now}
                         </span>

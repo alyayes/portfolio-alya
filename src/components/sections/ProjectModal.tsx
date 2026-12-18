@@ -166,7 +166,9 @@ export function ProjectModal({ project, onClose, soundEnabled }: ProjectModalPro
                 <X className="h-4 w-4" />
               </button>
 
-              <p className="pr-12 text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)]">{project.category}</p>
+              <p className="pr-12 text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)]">
+                {project.category}
+              </p>
               <h3
                 id="project-modal-title"
                 className="mt-2 pr-12 font-display text-[clamp(30px,4vw,46px)] font-medium leading-[1.05] text-[var(--ink)]"
@@ -203,7 +205,10 @@ export function ProjectModal({ project, onClose, soundEnabled }: ProjectModalPro
               {project.tags.length > 0 && (
                 <div className="mt-6 flex flex-wrap gap-1.5" aria-label="Tech stack">
                   {project.tags.map((tag) => (
-                    <span key={tag.label} className={`rounded-full px-3 py-1 text-xs font-semibold ${TAG_PILL_COLORS[tag.tone]}`}>
+                    <span
+                      key={tag.label}
+                      className={`rounded-full px-3 py-1 text-xs font-semibold ${TAG_PILL_COLORS[tag.tone]}`}
+                    >
                       {tag.label}
                     </span>
                   ))}

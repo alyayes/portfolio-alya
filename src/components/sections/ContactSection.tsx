@@ -31,7 +31,7 @@ export function ContactSection({ soundEnabled }: { soundEnabled: boolean }) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="flex min-h-[100svh] items-center px-5 pb-16 pt-28 sm:px-8 lg:pb-12"
+      className="section-tint section-tint--contact flex min-h-[100svh] items-center px-5 pb-16 pt-28 sm:px-8 lg:pb-12"
     >
       <SectionReveal className="mx-auto grid w-full max-w-[1120px] items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14">
         <div className="space-y-6 text-center lg:text-left">

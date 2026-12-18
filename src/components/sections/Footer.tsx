@@ -110,11 +110,11 @@ export function Footer({ onNavigate }: { onNavigate: (sectionId: string) => void
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-6">
-      <div className="border-t border-[var(--line)] bg-[var(--card)]/80">
+    <footer>
+      <div className="bg-[var(--card)]/80">
         <QuiltRow />
 
-        <div className="mx-auto flex max-w-[1120px] flex-col items-center gap-5 px-6 py-8 sm:flex-row sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-[1120px] flex-col items-center gap-4 px-6 py-5 sm:flex-row sm:justify-between sm:px-8">
           <div className="flex items-center gap-3">
             <BrandLogo className="h-9 w-9" />
             <div>
@@ -159,12 +159,12 @@ export function Footer({ onNavigate }: { onNavigate: (sectionId: string) => void
           </div>
         </div>
 
-        <p className="border-t border-[var(--line)] px-6 py-4 text-center text-xs text-[var(--ink-soft)]">
+        <p className="border-t border-[var(--line)] px-6 py-3 text-center text-xs text-[var(--ink-soft)]">
           © {year} {person.fullName} · {t.footer.rights}
         </p>
       </div>
       {/* room for the floating music button */}
-      <div className="h-16 bg-[var(--card)]/80 sm:h-20" aria-hidden="true" />
+      <div className="h-16 bg-[var(--card)]/80 sm:h-4" aria-hidden="true" />
     </footer>
   );
 }
